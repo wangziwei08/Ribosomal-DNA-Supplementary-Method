@@ -23,12 +23,12 @@ All tables and figures in this release were generated directly from the final ga
 ## Key Results Summary (Synced to Manuscript Table 6 & Figures 5–6)
 
 - **5S rDNA major chromosomes (`blastn-short`, `>=98%` identity, subject-level `qcovs >= 100%`; Figure 5, shared 0–15 Mb physical scale):**
-  - `hap1`: `chr2_1` (14.13 Mb, **584** hits) and `chr12_1` (9.33 Mb, **1,683** hits) — **2,267** hits total (`qcovhsp = 100%` full-query HSPs: **1,656** chromosomal / **1,657** whole-genome)
-  - `hap2`: `chr2_2` (13.42 Mb, **1,865** hits) and `chr12_2` (9.18 Mb, **1,271** hits) — **3,136** hits total (`qcovhsp = 100%` full-query HSPs: **2,515** chromosomal / **2,516** whole-genome)
-- **Candidate 45S rDNA clusters (co-oriented Barrnap v0.9 18S/5.8S/26S predictions within `<=10 kb`; Figure 6, exact FASTA lengths on shared 0–13 Mb scale):**
-  - `hap1`: **172** chromosomal clusters (major 3' candidate NORs: `chr6_1` 11.97 Mb [**46**], `chr8_1` 11.43 Mb [**47**], `chr16_1` 8.32 Mb [**50**]; plus `chr7_1` [19], `chr14_1` [5], `chr18_1` [5]) and **851** whole-genome clusters
-  - `hap2`: **207** chromosomal clusters (major 3' candidate NORs: `chr6_2` 12.60 Mb [**48**], `chr8_2` 10.81 Mb [**50**], `chr16_2` 8.78 Mb [**69**]; plus `chr14_2` [26], `chr17_2` [2], `chr18_2` [12]) and **1,090** whole-genome clusters
-  - *Methodological note:* Because Barrnap's eukaryotic `28S` HMM encompasses the nested `5.8S` interval (and 36 `hap1` / 59 `hap2` chromosomal pairings include a partial Barrnap component), paired calls are designated as **candidate 45S rDNA clusters**.
+  - `hap1`: `chr2_1` (14.13 Mb, **584** hits) and `chr12_1` (9.33 Mb, **1,683** hits) — **2,267** hits total (per-HSP full-query `119/119 bp` hits across all chromosomes: **1,656** chromosomal / **1,657** whole-genome)
+  - `hap2`: `chr2_2` (13.42 Mb, **1,865** hits) and `chr12_2` (9.18 Mb, **1,271** hits) — **3,136** hits total (per-HSP full-query `119/119 bp` hits across all chromosomes: **2,515** chromosomal / **2,516** whole-genome)
+- **Candidate 45S rDNA clusters (strand-aware, co-oriented Barrnap v0.9 18S–5.8S–26S/28S predictions within `<=10 kb`: `+` strand `18S < 5.8S <= 26S`, `-` strand `26S <= 5.8S < 18S`; Figure 6, exact FASTA lengths on shared 0–13 Mb scale):**
+  - `hap1`: **196** chromosomal clusters (major 3' subtelomeric candidate NORs in Figure 6: `chr6_1` 11.97 Mb [**46**], `chr8_1` 11.43 Mb [**48**], `chr16_1` 8.32 Mb [**50**]; additional chromosomal arrays: 5'-subtelomeric minus-strand `chr14_1` [**25**], `chr7_1` [**21**], `chr18_1` [**6**]) and **966** whole-genome clusters (median span 5,798 bp)
+  - `hap2`: **238** chromosomal clusters (major 3' subtelomeric candidate NORs in Figure 6: `chr6_2` 12.60 Mb [**50**], `chr8_2` 10.81 Mb [**52**], `chr16_2` 8.78 Mb [**72**]; additional chromosomal arrays: 5'-subtelomeric minus-strand `chr14_2` [**48**], `chr18_2` [**12**], `chr17_2` [**4**]) and **1,326** whole-genome clusters (median span 5,798 bp)
+  - *Methodological note:* Because Barrnap's eukaryotic `28S` HMM commonly encompasses the nested `5.8S` interval, and because **47** `hap1` / **70** `hap2` whole-assembly pairings (**19** `hap1` / **23** `hap2` chromosomal pairings) include a partial Barrnap component, paired triplets are designated as **candidate 45S rDNA clusters**.
 
 ## Repository Layout
 
@@ -37,4 +37,4 @@ All tables and figures in this release were generated directly from the final ga
 - `figures/`: Finalized `Figure_5_5S_rDNA.{png,pdf}` and `Figure_6_45S_rDNA.{png,pdf}`
 - `sequences/`: Shared 119 bp 5S query and representative 45S sequences
 - `methods/`: Concise workflow notes
-- `tests/`: Automated integrity checks verifying script syntax and table consistency against final chromosome lengths
+- `tests/`: Automated integrity checks verifying script syntax, strand-aware `+`/`-` 45S pairing invariance, and table consistency against final chromosome lengths

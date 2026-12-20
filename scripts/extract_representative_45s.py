@@ -60,11 +60,11 @@ def run() -> None:
         with (TMP / f"{genome}_45S_units.tsv").open() as fh:
             reader = csv.DictReader(fh, delimiter="\t")
             for row in reader:
-                chrom = row["chromosome"]
+                chrom = row.get("seqid") or row["chromosome"]
                 if chrom not in KEEP[genome]:
                     continue
-                start = int(row["unit_start"])
-                end = int(row["unit_end"])
+                start = int(row.get("unit_start_1based") or row["unit_start"])
+                end = int(row.get("unit_end_1based") or row["unit_end"])
                 strand = row["strand"]
                 seq = genomes[genome][chrom][start - 1 : end]
                 if strand == "-":

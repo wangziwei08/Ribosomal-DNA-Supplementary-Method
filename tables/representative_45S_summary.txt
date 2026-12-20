@@ -3,4 +3,4 @@ most abundant exact 45S sequence type
 
 genome	chromosome	strand	start	end	length	copy_count
 hap1	chr16_1	+	7889902	7895699	5798	4
-hap2	chr16_2	+	8544433	8550230	5798	5
+hap2	chr8_2	+	10532750	10538548	5799	6
