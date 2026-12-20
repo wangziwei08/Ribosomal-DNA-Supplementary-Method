@@ -1,163 +1,40 @@
-# Supplementary Computational Methods for 5S and 45S rDNA Analyses
+# Computational Methods for 5S and Candidate 45S rDNA Analyses in *Sedum lineare*
 
-This repository contains the scripts, result tables, representative sequences, and figure files used to summarize 5S and 45S rDNA features in two haplotype-resolved assemblies (`hap1` and `hap2`).
+This repository archives the scripts, summary tables, representative sequences, and finalized figures used to characterize 5S and candidate 45S ribosomal DNA (rDNA) organization across both curated haplotype-phased assemblies (`hap1` and `hap2`) of *Sedum lineare* Thunb. (accession `SGU-SL-01`).
 
-The repository is organized so that the content can be rerun locally if the same assembly FASTA files and annotation inputs are available.
+## Finalized Curated Assembly Inputs (Figshare DOI: `10.6084/m9.figshare.31819792`)
 
-## Repository layout
+All tables and figures in this release were generated directly from the final gap-free (`0 N`), haplotype-phased assemblies (`Sedum_lineare_hap1.fa`: 205,920,925 bp across 192 contigs; `Sedum_lineare_hap2.fa`: 219,534,905 bp across 139 contigs; uniform chromosome identifiers `chr1_1`–`chr18_1` and `chr1_2`–`chr18_2`):
 
-- `methods/`
-  - Supplementary methods text for the 5S and 45S analyses.
-- `scripts/`
-  - Python scripts used to extract loci, summarize counts, and draw figures.
-- `tests/`
-  - Small `pytest` tests for key parsing and plotting logic.
-- `figures/`
-  - Final figure files in `svg` and `png` format.
-- `tables/`
-  - Summary tables and detailed text summaries.
-- `sequences/`
-  - Representative 5S and 45S FASTA sequences used or extracted in the analysis.
+- `Sedum_lineare_hap1.fa` / `Sedum_lineare_hap2.fa` (and `.fa.fai` indices)
+- `Sedum_lineare_hap1.rRNA.barrnap.gff` / `Sedum_lineare_hap2.rRNA.barrnap.gff`
+- `Sedum_lineare_hap1.ncRNA.infernal.gff3` / `Sedum_lineare_hap2.ncRNA.infernal.gff3`
+- `Sedum_lineare_hap1.5S_rDNA.blastn.tsv` / `Sedum_lineare_hap2.5S_rDNA.blastn.tsv`
+- `Sedum_lineare_hap1.45S_rDNA_units.tsv` / `Sedum_lineare_hap2.45S_rDNA_units.tsv`
 
-## External input files required for rerunning
+## Verified Software Versions
 
-The following large input files were used locally but are not included in this repository:
+- **Barrnap**: `v0.9` (`--kingdom euk`; 18S, 5.8S, and 28S/26S rRNA HMM prediction)
+- **Infernal**: `v1.1.5` (`cmscan --rfam --cut_ga --nohmmonly --oskip --clanin Rfam.clanin`) against **Rfam `v15.0`** (4,178 models)
+- **BLAST+**: `v2.5.0` (`blastn -task blastn-short`, `>=98%` identity against the shared 119 bp 5S rDNA query)
+- **tRNAscan-SE**: `v2.0.12` (tRNA annotation)
+- **Python**: `3.10+` with `matplotlib`, `numpy`, `pandas`
 
-- `fojia.hap1.filtered.fa`
-- `fojia.hap2.filtered.fa`
-- `hap1.rfam.gff`
-- `hap2.rfam.gff`
-- `hap1.rRNA.gff`
-- `hap2.rRNA.gff`
-- `tmp/hap1_vs_shared_5S.blast.tsv`
-- `tmp/hap2_vs_shared_5S.blast.tsv`
+## Key Results Summary (Synced to Manuscript Table 6 & Figures 5–6)
 
-These files contain the haplotype assemblies, the Infernal/Rfam-based ncRNA annotation results, the barrnap rRNA annotation results, and the BLAST tabular outputs used by the summary scripts.
+- **5S rDNA major chromosomes (`blastn-short`, `>=98%` identity, subject-level `qcovs >= 100%`; Figure 5, shared 0–15 Mb physical scale):**
+  - `hap1`: `chr2_1` (14.13 Mb, **584** hits) and `chr12_1` (9.33 Mb, **1,683** hits) — **2,267** hits total (`qcovhsp = 100%` full-query HSPs: **1,656** chromosomal / **1,657** whole-genome)
+  - `hap2`: `chr2_2` (13.42 Mb, **1,865** hits) and `chr12_2` (9.18 Mb, **1,271** hits) — **3,136** hits total (`qcovhsp = 100%` full-query HSPs: **2,515** chromosomal / **2,516** whole-genome)
+- **Candidate 45S rDNA clusters (co-oriented Barrnap v0.9 18S/5.8S/26S predictions within `<=10 kb`; Figure 6, exact FASTA lengths on shared 0–13 Mb scale):**
+  - `hap1`: **172** chromosomal clusters (major 3' candidate NORs: `chr6_1` 11.97 Mb [**46**], `chr8_1` 11.43 Mb [**47**], `chr16_1` 8.32 Mb [**50**]; plus `chr7_1` [19], `chr14_1` [5], `chr18_1` [5]) and **851** whole-genome clusters
+  - `hap2`: **207** chromosomal clusters (major 3' candidate NORs: `chr6_2` 12.60 Mb [**48**], `chr8_2` 10.81 Mb [**50**], `chr16_2` 8.78 Mb [**69**]; plus `chr14_2` [26], `chr17_2` [2], `chr18_2` [12]) and **1,090** whole-genome clusters
+  - *Methodological note:* Because Barrnap's eukaryotic `28S` HMM encompasses the nested `5.8S` interval (and 36 `hap1` / 59 `hap2` chromosomal pairings include a partial Barrnap component), paired calls are designated as **candidate 45S rDNA clusters**.
 
-## Software used
+## Repository Layout
 
-The analyses in this repository depend on the following software:
-
-- Infernal / `cmscan` for Rfam-based ncRNA annotation of 5S candidates
-- Rfam covariance model database
-- BLAST+ for sequence similarity searches
-  - verified local version used for downstream filtering: `blastn 2.5.0+`
-- barrnap for rRNA annotation of 18S, 5.8S, and 28S features
-- Python for custom parsing and plotting
-  - verified local version: `Python 3.9.21`
-- `pytest` for lightweight script verification
-  - verified local version: `pytest 8.4.2`
-- `rsvg-convert` for converting `svg` figures to `png`
-
-The retained annotation files clearly record that Infernal/Rfam annotation was performed with `cmscan` and that rRNA features were derived from barrnap output. However, the exact executable versions of `cmscan` and barrnap were not embedded in the retained local result files and are therefore not claimed here.
-
-## Analysis summary
-
-### 1. 5S rDNA
-
-The 5S analysis used the most abundant completely identical 5S sequence shared by `hap1` and `hap2` as the representative query:
-
-- `sequences/shared_most_common_5S.fa`
-
-This 119-bp sequence was searched against the haplotype assemblies with BLASTN. Hits were retained only when:
-
-- sequence identity was `>= 98%`
-- query coverage was `100%`
-
-The retained high-confidence 5S-like loci were summarized and plotted for the chromosomes with the dominant signals (`chr2` and `chr12` in both haplotypes).
-
-Main outputs:
-
-- `tables/main_table_5S_98id100cov.tsv`
-- `figures/figure_5S_98id100cov_chr2_chr12.svg`
-- `figures/figure_5S_98id100cov_chr2_chr12.png`
-
-### 2. 45S rDNA
-
-Complete 45S units were defined from barrnap-derived annotations by requiring co-oriented `18S_rRNA`, `5_8S_rRNA`, and `28S_rRNA` features on the same sequence within a 10-kb span. In this dicot analysis, the barrnap `28S_rRNA` feature was treated as the 26S-equivalent LSU annotation.
-
-Major chromosome-level 45S arrays were summarized on `chr6`, `chr8`, and `chr16` in both haplotypes.
-
-Main outputs:
-
-- `tables/hap1_45S_units.tsv`
-- `tables/hap2_45S_units.tsv`
-- `tables/hap1_45S_summary.tsv`
-- `tables/hap2_45S_summary.tsv`
-- `tables/45S_summary.txt`
-- `figures/figure_45S_chr16_chr8_chr6.svg`
-- `figures/figure_45S_chr16_chr8_chr6.png`
-
-### 3. Representative 45S sequences
-
-Representative exact 45S sequence types were extracted from the major chromosome-level arrays, together with the dominant exact 45S type shared by both haplotypes.
-
-Outputs:
-
-- `sequences/representative_45S.fa`
-- `tables/representative_45S_summary.txt`
-- `sequences/shared_representative_45S.fa`
-- `tables/shared_representative_45S_summary.txt`
-
-## Scripts included
-
-- `scripts/build_5s_98_outputs.py`
-  - Filters BLAST hits at `identity >= 98%` and `coverage = 100%`, summarizes 5S loci, and renders the main 5S figure.
-- `scripts/find_45s_units.py`
-  - Parses barrnap GFF files and detects complete 45S units using fixed structural rules.
-- `scripts/plot_45s_chr6_8_16.py`
-  - Draws the chromosome-scale 45S distribution figure.
-- `scripts/extract_representative_45s.py`
-  - Extracts the dominant exact 45S type in each haplotype.
-- `scripts/extract_shared_representative_45s.py`
-  - Extracts the dominant exact 45S type shared by both haplotypes.
-
-## Example commands for reproducing the repository outputs
-
-The commands below assume the repository root is the working directory and that the required external input files are available at the paths expected by the scripts.
-
-### Rebuild 5S summary outputs
-
-```bash
-python scripts/build_5s_98_outputs.py
-rsvg-convert figures/figure_5S_98id100cov_chr2_chr12.svg \
-  -o figures/figure_5S_98id100cov_chr2_chr12.png
-```
-
-### Recompute 45S units and summaries
-
-```bash
-python scripts/find_45s_units.py
-python scripts/plot_45s_chr6_8_16.py
-rsvg-convert figures/figure_45S_chr16_chr8_chr6.svg \
-  -o figures/figure_45S_chr16_chr8_chr6.png
-```
-
-### Re-extract representative 45S sequences
-
-```bash
-python scripts/extract_representative_45s.py
-python scripts/extract_shared_representative_45s.py
-```
-
-### Run included tests
-
-```bash
-pytest -q tests/test_build_5s_98_outputs.py \
-  tests/test_find_45s_units.py \
-  tests/test_plot_45s_chr6_8_16.py \
-  tests/test_extract_representative_45s.py \
-  tests/test_extract_shared_representative_45s.py
-```
-
-## Notes on paths
-
-The current scripts were written from the original local analysis workspace and therefore use absolute local base paths internally. If the repository is rerun in a different environment, the `BASE` and `TMP` path definitions at the top of each script should be adjusted to match the local directory layout.
-
-## Methods text
-
-The repository also includes a prose supplementary methods file:
-
-- `methods/github_supplementary_5S_45S_methods.md`
-
-This file is intended for manuscript or repository documentation, whereas the scripts and tables are the executable and derived components used to regenerate the summarized results.
+- `scripts/`: `find_45s_clusters.py`, `build_5s_98_outputs.py`, `plot_fig5_fig6_rdna.py`, `extract_representative_45s.py`, `extract_shared_representative_45s.py`
+- `tables/`: Finalized `hap{1,2}_45S_units.tsv`, `hap{1,2}_45S_summary.tsv`, `45S_summary.txt`, `main_table_5S_98id100cov.tsv`, and representative 45S summaries
+- `figures/`: Finalized `Figure_5_5S_rDNA.{png,pdf}` and `Figure_6_45S_rDNA.{png,pdf}`
+- `sequences/`: Shared 119 bp 5S query and representative 45S sequences
+- `methods/`: Concise workflow notes
+- `tests/`: Automated integrity checks verifying script syntax and table consistency against final chromosome lengths

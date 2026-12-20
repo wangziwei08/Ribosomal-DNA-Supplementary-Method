@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Iterable
 
 
-BASE = Path("/home/dell/disk2_16T/fojia/Rfam")
+BASE = Path("./local_env")
 TMP = BASE / "tmp"
 TARGET_NAMES = {"18S_rRNA", "5_8S_rRNA", "28S_rRNA"}
 

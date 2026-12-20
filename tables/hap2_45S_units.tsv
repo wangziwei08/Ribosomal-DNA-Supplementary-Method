@@ -1,4 +1,4 @@
-chromosome	strand	unit_start	unit_end	unit_span_bp	18S_start	18S_end	5.8S_start	5.8S_end	26S_equiv_start	26S_equiv_end
+seqid	strand	unit_start_1based	unit_end_1based	span_bp	18S_start	18S_end	5.8S_start	5.8S_end	26S_start	26S_end
 chr14_2	-	7798	17683	9886	7798	9604	17523	17676	13922	17683
 chr14_2	-	17913	27798	9886	17913	19719	27638	27791	24037	27798
 chr14_2	-	28028	37913	9886	28028	29834	37753	37906	34152	37913

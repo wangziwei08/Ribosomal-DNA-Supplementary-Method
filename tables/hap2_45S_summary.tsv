@@ -1,4 +1,4 @@
-chromosome	unit_count	first_unit_start	last_unit_end	strands
+seqid	candidate_45S_clusters	min_start	max_end	strands
 chr14_2	26	7798	1023533	-
 chr16_2	69	6863421	8775753	+
 chr17_2	2	5257012	5317066	+

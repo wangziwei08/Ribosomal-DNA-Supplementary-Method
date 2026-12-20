@@ -1,11 +1,7 @@
-45S (18S-5.8S-26S) rDNA summary
-Operational definition: same-chromosome, same-strand 18S_rRNA + 5_8S_rRNA + 28S_rRNA triplets.
-Note: barrnap reports 28S_rRNA as the 26S-equivalent LSU annotation in these eukaryotic assemblies.
-The 5.8S call is allowed to overlap the annotated 28S boundary, matching the barrnap annotation pattern.
-
-hap1	total_45S_units	846
+hap1	total_candidate_45S_clusters	851
 hap1	chr14_1	5	14292	2915918	+-
 hap1	chr16_1	50	7249926	8308147	+
+hap1	chr18_1	5	7525722	7721150	+
 hap1	chr6_1	46	11298874	11971886	+
 hap1	chr7_1	19	11383418	11888477	+
 hap1	chr8_1	47	10853607	11419180	+
@@ -98,7 +94,7 @@ hap1	h1tg002326l	2	3548	23062	-
 hap1	h1tg002365l	3	3978	26423	+
 hap1	h1tg002372l	2	7773	27773	-
 
-hap2	total_45S_units	1090
+hap2	total_candidate_45S_clusters	1090
 hap2	chr14_2	26	7798	1023533	-
 hap2	chr16_2	69	6863421	8775753	+
 hap2	chr17_2	2	5257012	5317066	+

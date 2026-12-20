@@ -1,11 +1,12 @@
 from __future__ import annotations
+import os
 
 import csv
 from collections import defaultdict
 from pathlib import Path
 
 
-BASE = Path("/home/dell/disk2_16T/fojia/Rfam")
+BASE = Path(os.environ.get("RDNA_WORKDIR", "."))
 TMP = BASE / "tmp"
 KEEP = {
     "hap1": {"chr6_1", "chr8_1", "chr16_1"},
@@ -37,8 +38,8 @@ def load_fasta(path: Path) -> dict[str, str]:
 
 def collect_sequences() -> tuple[dict[str, list[tuple[str, str, int, int]]], dict[str, list[tuple[str, str, int, int]]]]:
     genomes = {
-        "hap1": load_fasta(BASE / "fojia.hap1.filtered.fa"),
-        "hap2": load_fasta(BASE / "fojia.hap2.filtered.fa"),
+        "hap1": load_fasta(BASE / "Sedum_lineare_hap1.fa"),
+        "hap2": load_fasta(BASE / "Sedum_lineare_hap2.fa"),
     }
     collected = {"hap1": defaultdict(list), "hap2": defaultdict(list)}
     for genome in ("hap1", "hap2"):

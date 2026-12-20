@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 
-BASE = Path("/home/dell/disk2_16T/fojia/Rfam")
+BASE = Path("./local_env")
 TMP = BASE / "tmp"
 BIN_SIZE = 250_000
 IDENTITY_THRESHOLD = 98.0
@@ -265,11 +265,11 @@ def render_figure(
 
 
 def write_methods_results(out: Path, counts: dict[tuple[str, str], int]) -> None:
-    text = f"""# Scientific Data Draft Text
+    text = f"""# Summary Notes
 
 ## Methods
 
-To characterize the genomic distribution of shared 5S rDNA-related loci, the most prevalent 5S sequence shared between hap1 and hap2 (`shared_most_common_5S.fa`, 119 bp) was used as the query. Only chr2 and chr12 were analyzed in each haplotype assembly by extracting chr2_1 and chr12_1 from `fojia.hap1.filtered.fa` and chr2_2 and chr12_2 from `fojia.hap2.filtered.fa`. Local nucleotide searches were performed with BLASTN (`blastn-short`, BLAST+ v2.5.0) against haplotype-specific databases built from the extracted chromosome sequences. Hits were retained as high-confidence 5S-like loci when they showed at least 98% sequence identity together with 100% query coverage across the full 119-bp query sequence. Retained matches were summarized per chromosome, exported as BED intervals, and further grouped into local clusters by merging neighboring hits separated by <=1 kb. For visualization, high-confidence loci were projected onto chromosome-length-scaled schematics, and local densities were summarized in 0.25-Mb windows with 1-Mb coordinate tick marks.
+To characterize the genomic distribution of shared 5S rDNA-related loci, the most prevalent 5S sequence shared between hap1 and hap2 (`shared_most_common_5S.fa`, 119 bp) was used as the query. Only chr2 and chr12 were analyzed in each haplotype assembly by extracting chr2_1 and chr12_1 from `Sedum_lineare_hap1.fa` and chr2_2 and chr12_2 from `Sedum_lineare_hap2.fa`. Local nucleotide searches were performed with BLASTN (`blastn-short`, BLAST+ v2.5.0) against haplotype-specific databases built from the extracted chromosome sequences. Hits were retained as high-confidence 5S-like loci when they showed at least 98% sequence identity together with 100% query coverage across the full 119-bp query sequence. Retained matches were summarized per chromosome, exported as BED intervals, and further grouped into local clusters by merging neighboring hits separated by <=1 kb. For visualization, high-confidence loci were projected onto chromosome-length-scaled schematics, and local densities were summarized in 0.25-Mb windows with 1-Mb coordinate tick marks.
 
 ## Results
 
